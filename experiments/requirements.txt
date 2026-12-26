@@ -1,0 +1,35 @@
+# Direct dependencies of experiments (Python 3.5.2). The code was tested with these versions.
+numpy==1.18.0
+scipy==1.4.1
+Cython==0.29.34
+matplotlib==3.0.3
+kiwisolver==1.1.0
+pyparsing==2.4.7
+cycler==0.10.0
+python-dateutil==2.8.1
+pytz==2023.3
+six==1.16.0
+h5py==2.10.0
+joblib==0.11
+path.py==12.0.2
+importlib-metadata==2.0.0
+zipp==0.6.0
+more-itertools==8.12.0
+cached-property==1.5.2
+PyPrind==2.11.2
+psutil==4.4.2
+cloudpickle==1.6.0
+lockfile==0.12.2
+Pillow==7.2.0
+pyglet==1.5.0
+future==1.0.0
+PyOpenGL==3.1.6
+requests==2.25.1
+urllib3==1.26.9
+chardet==4.0.0
+idna==2.10
+certifi==2018.8.24
+gym==0.9.4
+mujoco-py==0.5.7
+Theano @ git+https://github.com/Theano/Theano.git@adfe319ce6b781083d8dc3200fb4481b00853791
+Lasagne @ git+https://github.com/neocxi/Lasagne.git@484866cf8b38d878e92d521be445968531646bb8
