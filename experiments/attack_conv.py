@@ -18,8 +18,8 @@ import time
 
 from common import *
 
-ATTACK_SEED = 10000     # keeps the attack separate from training (seeds 0-9)
-HIDDEN_SIZES = [100, 100, 100]
+ATTACK_SEED = 10000     # keeps the attack separate from training
+HIDDEN_SIZES = [100, 100, 100]     # network of the attacker
 BATCH_SIZE = 4000
 TEST_EPISODES = 20
 BEATEN_RETURN = 200     # below this, the agent counts as beaten
@@ -46,9 +46,7 @@ env = make_env(task, strength, attack_seed)
 adv_learner = Learner(env, False, HIDDEN_SIZES)
 
 # the frozen agent, without exploration
-weights = np.load(agent_file)['theta'].astype(float)
-agent = NumpyPolicy(weights, adv_learner.obs_dim, env.pro_action_space.flat_dim, HIDDEN_SIZES)
-agent.std = agent.std * 0.0
+agent = load_agent(agent_file, env)
 
 # train the attacker
 attacker_weights = adv_learner.init_params()

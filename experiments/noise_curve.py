@@ -17,13 +17,12 @@ import numpy as np
 
 NOISE_LEVELS = ['%.1f' % (i / 10.0) for i in range(11)]     # 0.0, 0.1, ..., 1.0
 METHODS = ['baseline', 'rarl', 'rap', 'rap_original', 'rose_s', 'rose']
-NOISE_SEED = 20000      # keeps the test noise separate from training (seeds 0-9)
+NOISE_SEED = 20000      # keeps the test noise separate from training
 
 parser = argparse.ArgumentParser()
 parser.add_argument('files', nargs='*', help='trained agents (.npz)')
 parser.add_argument('--out', required=True, help='folder for the results')
 parser.add_argument('--eps', type=int, default=50, help='episodes per noise level')
-parser.add_argument('--hidden', type=int, nargs='+', default=[100, 100, 100])
 parser.add_argument('--table', action='store_true', help='only print the saved results')
 args = parser.parse_args()
 
@@ -76,9 +75,7 @@ for agent_file in args.files:
     seed = int(name.rsplit('_s', 1)[1])     # e.g., 0
     env = make_env(task, 0.25, 0)
 
-    # load the trained agent
-    weights = np.load(agent_file)['theta'].astype(float)
-    agent = NumpyPolicy(weights, env.observation_space.flat_dim, env.pro_action_space.flat_dim, args.hidden)
+    agent = load_agent(agent_file, env)
 
     returns = {}
     for i, level in enumerate(NOISE_LEVELS):
