@@ -16,7 +16,7 @@ import random
 import numpy as np
 
 SEEDS = range(10)
-METHODS = [('baseline', 'Baseline'), ('rarl', 'RARL'), ('rap', 'RAP'), ('rap_original', 'RAP (original)'),
+METHODS = [('baseline', 'Baseline'), ('rarl', 'RARL'), ('rap', 'RAP (random k)'), ('rap_original', 'RAP'),
            ('rose_s', 'ROSE-S'), ('rose', 'ROSE')]
 LABELS = dict(METHODS)
 OPTIONAL_METHODS = ['rap_original']     # shown only if there are results

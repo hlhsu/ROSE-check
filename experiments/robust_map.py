@@ -1,7 +1,7 @@
 """Plot the return under changed torso mass and friction, on the 7 x 7 grid saved by run.py.
 
 The figure is saved as runs/figures/mass_friction.png, and the average over the grid is printed.
-Baseline, RARL and RAP come from K3_FOLDER, which is runs/main (k = 3) by default.
+Baseline, RARL and RAP (random k) come from K3_FOLDER, which is runs/main (k = 3) by default.
 
 usage: robust_map.py [K3_FOLDER K5_FOLDER]
 """
@@ -26,7 +26,7 @@ SEEDS = range(10)
 COLUMNS = [
     ('Baseline', 'baseline', k3_folder),
     ('RARL', 'rarl', k3_folder),
-    ('RAP', 'rap', k3_folder),
+    ('RAP (random k)', 'rap', k3_folder),
     ('ROSE-S k=3', 'rose_s', k3_folder),
     ('ROSE-S k=5', 'rose_s', k5_folder),
     ('ROSE k=3', 'rose', k3_folder),

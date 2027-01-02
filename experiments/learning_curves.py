@@ -18,7 +18,7 @@ import numpy as np
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
-METHODS = [('baseline', 'Baseline'), ('rarl', 'RARL'), ('rap', 'RAP'), ('rose_s', 'ROSE-S'), ('rose', 'ROSE')]
+METHODS = [('baseline', 'Baseline'), ('rarl', 'RARL'), ('rap', 'RAP (random k)'), ('rose_s', 'ROSE-S'), ('rose', 'ROSE')]
 TEXT_COLOR = '#191919'
 LABEL_COLOR = '#666666'
 GRID_COLOR = '#e7e7e7'
