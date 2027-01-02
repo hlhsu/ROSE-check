@@ -4,7 +4,7 @@
 # usage: final_seed.sh TASK METHOD SEED [GROUP]
 #
 # GROUP   test_force  trained with the force of the test (default, Table 1)
-#         own_force   rarl, rap, rap_original and rose_s trained with 1.25 N, their best force in tuning (Table 2)
+#         own_force   rarl, rap, rap_original and rose_s trained with 1.25 N, their best force in tuning
 #         longer      as test_force, with 1000 iterations
 #
 # Results go to runs/GROUP. Safe to run again: finished steps are skipped.
