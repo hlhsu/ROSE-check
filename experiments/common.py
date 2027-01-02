@@ -4,7 +4,7 @@ One Theano policy + optimizer is compiled per side (agent / adversary); the
 adversary ensemble is a list of flat parameter vectors swapped in and out. So
 members cannot overwrite each other.
 """
-import os, sys, random
+import json, os, sys, random
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from rllab.algos.multi_trpo import TRPO
@@ -62,6 +62,16 @@ class NumpyPolicy(object):
         return o.dot(W) + b
 
 
+def load_agent(agent_file, env):
+    """A trained agent that always takes its mean action. Its network size is read from the settings of the run."""
+    with open(agent_file[:-4] + '.json') as f:
+        hidden = json.load(f)['config']['hidden']
+    weights = np.load(agent_file)['theta'].astype(float)
+    agent = NumpyPolicy(weights, env.observation_space.flat_dim, env.pro_action_space.flat_dim, hidden)
+    agent.std = agent.std * 0.0
+    return agent
+
+
 def rollout(env, pro, adv, horizon=1000, deterministic=False, noise_std=0.0):
     """adv=None means zero force. noise_std: Gaussian noise on agent actions."""
     nadv = env.adv_action_space.flat_dim    # how many numbers make up the adversary's push
@@ -104,7 +114,7 @@ def mean_return(paths):
 
 class Learner(object):
     """TRPO (the repo's implementation) for one side."""
-    def __init__(self, env, is_pro, hidden):
+    def __init__(self, env, is_pro, hidden, kl=KL):
         self.env, self.is_pro, self.hidden = env, is_pro, tuple(hidden)
         mk = lambda p: GaussianMLPPolicy(env_spec=env.spec, hidden_sizes=self.hidden, is_protagonist=p)
         self.policy = mk(is_pro)    # the network this learner trains
@@ -116,7 +126,7 @@ class Learner(object):
         parallel_sampler.initialize(1)
         self.algo = TRPO(env=env, pro_policy=pro, adv_policy=adv, pro_baseline=pb,
                          adv_baseline=ab, batch_size=4000, max_path_length=1000, n_itr=1,
-                         discount=GAMMA, gae_lambda=LAM, step_size=KL, is_protagonist=is_pro)
+                         discount=GAMMA, gae_lambda=LAM, step_size=kl, is_protagonist=is_pro)
         self.obs_dim = env.observation_space.flat_dim
         self.act_dim = (env.pro_action_space if is_pro else env.adv_action_space).flat_dim
 

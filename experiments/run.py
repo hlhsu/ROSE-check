@@ -24,6 +24,8 @@ parser.add_argument('--hidden', type=int, nargs='+', default=[100, 100, 100])
 parser.add_argument('--m', type=int, default=10)
 parser.add_argument('--k', type=int, default=3)
 parser.add_argument('--adv_fraction', type=float, default=0.25)
+parser.add_argument('--agent_kl', type=float, default=KL, help='trpo: step size (KL limit) of the agent')
+parser.add_argument('--adv_kl', type=float, default=KL, help='trpo: step size (KL limit) of the adversaries')
 parser.add_argument('--svpg_alpha', type=float, default=10.0, help='rose: SVPG temperature')
 parser.add_argument('--svpg_lr', type=float, default=3e-3, help='rose: Adam step size')
 parser.add_argument('--algo', choices=['trpo', 'ppo'], default='trpo',
@@ -50,7 +52,7 @@ if args.algo == 'ppo':
     make = lambda is_pro: PPOLearner(env, is_pro, args.hidden, args.clip, args.ppo_lr,
                                      args.ppo_epochs, args.ppo_minibatch)
 else:
-    make = lambda is_pro: Learner(env, is_pro, args.hidden)
+    make = lambda is_pro: Learner(env, is_pro, args.hidden, args.agent_kl if is_pro else args.adv_kl)
 agent_learner, adv_learner = make(True), make(False)
 
 # theta is the agent's network weights, with random initialization; tb is its value estimate
